@@ -515,6 +515,7 @@
             <tr>
               <th>Pvm</th>
               <th>RSSI</th>
+              <th>Clientit</th>
               <th>GW</th>
               <th>Move</th>
               <th>AP East</th>
@@ -820,6 +821,102 @@ const HISTORY = [
     "ap_west_ms": null,
     "ap_west_loss_pct": 100,
     "notes": "Viikkotarkistus homeassistant (la 28.11. klo 8.31). Mittaus Ethernet-sovittimelta AX88179B (en6, IP 192.168.1.172, 1000baseT), ei Wi-Filtä: Wi-Fi (en0) oli pois päältä, joten kaista, kanava, leveys, suojaus, RSSI, noise ja Tx eivät olleet mitattavissa (null). Ping-ajat eivät siksi ole suoraan vertailukelpoisia aiempiin Wi-Fi-viikkoihin. GW avg 0.879 ms (min 0.601, max 1.483, 0% loss), Move avg 2.312 ms (min 1.656, max 4.999, 0% loss), UAP-AC-Lite East 192.168.1.196 avg 0.757 ms (min 0.512, max 0.986, 0% loss), UAP-AC-Lite Keittiö 192.168.1.3 avg 0.670 ms (min 0.527, max 0.965, 0% loss). UAP-AC-Lite West 192.168.1.5: 20/20, 100% loss (ei reittiä / host is down; ARP incomplete); uudelleenyritys sama tulos. Speed: macOS networkQuality 469/417 Mbps, idle latency 24 ms. Tila: Varoitus (West-AP ei vastaa)."
+  },
+  {
+    "date": "2026-12-05",
+    "period": "aamu",
+    "wifi_24": null,
+    "wifi_5": null,
+    "security": null,
+    "rssi": null,
+    "wifi_clients": 8,
+    "wifi_clients_median_rssi": -63.0,
+    "gw_ms": 1,
+    "move_ms": 3,
+    "download_mbps": 467,
+    "upload_mbps": 367,
+    "ap_ylakerta_ms": 1,
+    "ap_ylakerta_loss_pct": 0,
+    "ap_keittio_ms": 1,
+    "ap_keittio_loss_pct": 0,
+    "ap_west_ms": null,
+    "ap_west_loss_pct": 100,
+    "unifi_aps": [
+      {
+        "key": "east",
+        "name": "UAP-AC-Lite East",
+        "ip": "192.168.1.196",
+        "mac": "24:5a:4c:23:30:e6",
+        "state": "connected",
+        "clients": 4,
+        "median_rssi": -55.5,
+        "worst_rssi": -65.0,
+        "radios": [
+          {
+            "band": "2.4",
+            "channel": 11,
+            "width_mhz": 20,
+            "cu_total": 5
+          },
+          {
+            "band": "5",
+            "channel": 100,
+            "width_mhz": 80,
+            "cu_total": 2
+          }
+        ]
+      },
+      {
+        "key": "keittio",
+        "name": "UAP-AC-Lite Keittiö",
+        "unifi_name": "UAP-AC-Lite Kitchen",
+        "ip": "192.168.1.3",
+        "mac": "24:5a:4c:23:13:19",
+        "state": "connected",
+        "clients": 4,
+        "median_rssi": -74.5,
+        "worst_rssi": -88.0,
+        "radios": [
+          {
+            "band": "2.4",
+            "channel": 1,
+            "width_mhz": 20,
+            "cu_total": 6
+          },
+          {
+            "band": "5",
+            "channel": 52,
+            "width_mhz": 80,
+            "cu_total": 2
+          }
+        ]
+      },
+      {
+        "key": "west",
+        "name": "UAP-AC-Lite West",
+        "ip": "192.168.1.5",
+        "mac": "24:5a:4c:23:31:42",
+        "state": "disconnected",
+        "clients": 0,
+        "median_rssi": null,
+        "worst_rssi": null,
+        "radios": [
+          {
+            "band": "2.4",
+            "channel": 1,
+            "width_mhz": 20,
+            "cu_total": null
+          },
+          {
+            "band": "5",
+            "channel": 116,
+            "width_mhz": 80,
+            "cu_total": null
+          }
+        ]
+      }
+    ],
+    "notes": "Viikkotarkistus homeassistant (la 5.12. klo 8.30–8.32). Mittaus Ethernet-sovittimelta AX88179B (en6, IP 192.168.1.172, 1000baseT), ei Wi-Filtä: homeassistantin Wi-Fi (en0) oli tarkoituksella pois päältä, joten kaista, kanava, leveys, suojaus, RSSI, noise ja Tx eivät olleet mitattavissa Macilta (null). Ping-ajat mitattu Ethernetin yli, eivät suoraan vertailukelpoisia Wi-Fi-viikkoihin ennen 28.11.2026. GW avg 1.072 ms (min 0.877, max 1.465, 0% loss), Move avg 3.227 ms (min 1.419, max 23.482, 0% loss; yksittäinen piikki), UAP-AC-Lite East 192.168.1.196 avg 0.712 ms (min 0.522, max 1.225, 0% loss), UAP-AC-Lite Keittiö 192.168.1.3 avg 0.649 ms (min 0.386, max 0.926, 0% loss). UAP-AC-Lite West 192.168.1.5: 20/20, 100% loss (no route / host is down); UniFi-ohjaimessa tila disconnected. Speed: macOS networkQuality 467/367 Mbps, idle latency 24 ms. UniFi Cloud Key (192.168.1.22, sivu default, vain luku): 8 langatonta clientia, mediaanisignaali -63 dBm, heikoin -88 dBm. East (connected): 4 clientia, mediaani -55.5 dBm, heikoin -65 dBm; 2,4 GHz ch 11/20 MHz, hyötykäyttö 5 % (self tx 5); 5 GHz ch 100/80 MHz, hyötykäyttö 2 % (self tx 1). Keittiö (UniFi-nimi UAP-AC-Lite Kitchen, connected): 4 clientia, mediaani -74.5 dBm, heikoin -88 dBm; 2,4 GHz ch 1/20 MHz, hyötykäyttö 6 % (self tx 5); 5 GHz ch 52/80 MHz, hyötykäyttö 2 % (self tx 1). West: disconnected, 0 clientia, ei hyötykäyttölukuja; viimeisin tunnettu radioasetus 2,4 GHz ch 1/20 MHz, 5 GHz ch 116/80 MHz. Valoon K562:n oman Wi-Fin clientit eivät näy Unifissa. Tila: Varoitus (West-AP ei vastaa / disconnected; Keittiö-AP:n clienttien mediaanisignaali -74.5 dBm < -70)."
   }
 ];
 const ACCESS_POINTS = [
@@ -854,13 +951,13 @@ const ACCESS_POINTS = [
     "name": "UAP-AC-Lite Keittiö",
     "role": "UniFi UAP-AC-LITE",
     "ip": "192.168.1.3",
-    "mac": null,
+    "mac": "24:5A:4C:23:13:19",
     "firmware": "6.8.2",
     "ch_24": 1,
     "ch_5": 52,
     "width_24": 20,
     "width_5": 80,
-    "details": "US-24 portti 23 · MAC ei tiedossa · 2,4 GHz ch 1/20 MHz Low · 5 GHz ch 52 (DFS)/80 MHz Medium",
+    "details": "US-24 portti 23 · 2,4 GHz ch 1/20 MHz Low · 5 GHz ch 52 (DFS)/80 MHz Medium",
     "adopted": "2026-10-30",
     "ping_key": "ap_keittio_ms",
     "loss_key": "ap_keittio_loss_pct",
@@ -870,13 +967,13 @@ const ACCESS_POINTS = [
     "name": "UAP-AC-Lite West",
     "role": "UniFi UAP-AC-LITE",
     "ip": "192.168.1.5",
-    "mac": null,
+    "mac": "24:5A:4C:23:31:42",
     "firmware": null,
     "ch_24": 1,
     "ch_5": 116,
     "width_24": 20,
     "width_5": 80,
-    "details": "Yläkerta · US-24 portti 19 · MAC ei tiedossa · 2,4 GHz ch 1/20 MHz · 5 GHz ch 116 (DFS)/80 MHz",
+    "details": "Yläkerta · US-24 portti 19 · 2,4 GHz ch 1/20 MHz · 5 GHz ch 116 (DFS)/80 MHz",
     "adopted": "2026-10-30",
     "ping_key": "ap_west_ms",
     "loss_key": "ap_west_loss_pct",
@@ -950,12 +1047,20 @@ const ACCESS_POINTS = [
   // Tila: jokaisesta tarkistuksesta viimeisin mitattu arvo (osittainen rivi ei peitä aiempaa).
   const statusReasons = [];
   function statusOverall() {
-    const rssi = latestOf('rssi');
+    // Mac-RSSI vain saman rivin mittauksesta (Ethernet-viikoilla null, älä käytä vanhaa Wi-Fi-arvoa).
+    if (isNum(last.rssi) && Number(last.rssi) < -70) statusReasons.push(`RSSI ${last.rssi} dBm`);
     const gw = latestOf('gw_ms');
     const mv = latestOf('move_ms');
-    if (rssi && rssi.value < -70) statusReasons.push(`RSSI ${rssi.value} dBm`);
     if (gw && gw.value > 20) statusReasons.push(`Gateway ${gw.value} ms`);
     if (mv && mv.value > 40) statusReasons.push(`Move ${mv.value} ms`);
+    const unifiAps = Array.isArray(last.unifi_aps) ? last.unifi_aps : [];
+    unifiAps.forEach(ap => {
+      const name = ap && ap.name ? String(ap.name) : 'UniFi AP';
+      if (ap && ap.state && ap.state !== 'connected') statusReasons.push(`${name}: ${ap.state}`);
+      if (ap && isNum(ap.clients) && Number(ap.clients) > 0 && isNum(ap.median_rssi) && Number(ap.median_rssi) < -70) {
+        statusReasons.push(`${name}: client-mediaani ${ap.median_rssi} dBm`);
+      }
+    });
     ACCESS_POINTS.filter(ap => ap.loss_key).forEach(ap => {
       const a = apStatus(ap);
       if (a.st !== 'warn') return;
@@ -981,10 +1086,17 @@ const ACCESS_POINTS = [
     { label: 'AP East', key: 'ap_ylakerta_ms', unit: 'ms', digits: 0, sub: 'ping LAN' },
     { label: 'AP keittiö', key: 'ap_keittio_ms', unit: 'ms', digits: 0, sub: 'ping LAN' },
     { label: 'AP West', key: 'ap_west_ms', unit: 'ms', digits: 0, sub: 'ping LAN' },
-    { label: 'RSSI', key: 'rssi', unit: 'dBm', digits: 0, sub: 'Wi‑Fi' },
+    { label: 'Clientit', key: 'wifi_clients', unit: '', digits: 0, sub: 'UniFi' },
+    { label: 'Client-RSSI', key: 'wifi_clients_median_rssi', unit: 'dBm', digits: 0, sub: 'mediaani' },
+    { label: 'Mac-RSSI', key: 'rssi', unit: 'dBm', digits: 0, sub: 'Mac Wi‑Fi' },
   ];
   // Näytä viimeisin mitattu arvo; jos se on vanhemmalta riviltä, kerro päivä.
   const metrics = metricDefs.map(m => {
+    // Mac-RSSI: näytä vain tämän checkin arvo, jotta Ethernet-viikko ei peri vanhaa Wi-Fi-RSSI:tä.
+    if (m.key === 'rssi') {
+      if (!isNum(last.rssi)) return { ...m, value: null, sub: 'ei mitattu (Ethernet)' };
+      return { ...m, value: Number(last.rssi) };
+    }
     const l = latestOf(m.key);
     if (!l) return { ...m, value: null };
     const older = l.row !== last;
@@ -1004,21 +1116,50 @@ const ACCESS_POINTS = [
     return `<div class="metric-tile"><div class="metric-label">${m.label}</div>${val}${sub}</div>`;
   }).join('');
 
-  // Show RSSI as part of last detail; also replace one tile if speeds null — already shown
-  // Wi-Fi card
-  const wifiRow = [...hist].reverse().find(r => r.wifi_24 || r.wifi_5 || r.security) || last;
+  // Wi-Fi card: Ethernet-viikoilla näytä UniFi-clientit, älä peri vanhaa Valoo-mittausta nykyiseksi.
+  const hasUnifi = isNum(last.wifi_clients) || isNum(last.wifi_clients_median_rssi) || Array.isArray(last.unifi_aps);
+  const hasMacWifi = !!(last.wifi_24 || last.wifi_5 || last.security || isNum(last.rssi));
+  const wifiRow = hasMacWifi || hasUnifi ? last : ([...hist].reverse().find(r => r.wifi_24 || r.wifi_5 || r.security) || last);
   const wifiOlder = wifiRow !== last;
   const w24 = wifiRow.wifi_24 || {};
   const w5 = wifiRow.wifi_5 || {};
-  const rssiL = latestOf('rssi');
-  document.getElementById('wifiCard').innerHTML = `
+  let wifiHtml = '';
+  if (hasUnifi) {
+    const apLines = (Array.isArray(last.unifi_aps) ? last.unifi_aps : []).map(ap => {
+      const cl = isNum(ap.clients) ? `${num(ap.clients, 0)} cl` : '—';
+      const med = show(ap.median_rssi, ' dBm', 1);
+      const worst = isNum(ap.worst_rssi) ? `heikoin ${show(ap.worst_rssi, ' dBm', 1)}` : '';
+      const st = ap.state ? String(ap.state) : '';
+      return `<div class="wifi-band">
+        <div class="left">
+          <div class="band-name">${escapeHtml(ap.name || 'AP')}</div>
+          <div class="band-meta">${escapeHtml(st)}${worst ? ' · ' + worst : ''}</div>
+        </div>
+        <div class="vals">${cl}
+          <small>mediaani ${med}</small>
+        </div>
+      </div>`;
+    }).join('');
+    wifiHtml += `
+    <div class="wifi-band">
+      <div class="left">
+        <div class="band-name">UniFi-clientit</div>
+        <div class="band-meta">Cloud Key · Valoon oma Wi-Fi ei näy</div>
+      </div>
+      <div class="vals">${show(last.wifi_clients, '')}
+        <small>mediaani ${show(last.wifi_clients_median_rssi, ' dBm', 1)}</small>
+      </div>
+    </div>` + apLines;
+  }
+  if (hasMacWifi) {
+    wifiHtml += `
     <div class="wifi-band">
       <div class="left">
         <div class="band-name">2,4 GHz</div>
         <div class="band-meta">Valoo K562${wifiOlder ? ` · mitattu ${shortDate(wifiRow.date)}` : ''}</div>
       </div>
       <div class="vals">ch ${w24.channel ?? '—'} / ${w24.width_mhz ?? '—'} MHz
-        <small>RSSI ${show(rssiL ? rssiL.value : null, ' dBm')}</small>
+        <small>RSSI ${show(last.rssi, ' dBm')}</small>
       </div>
     </div>
     <div class="wifi-band">
@@ -1030,14 +1171,42 @@ const ACCESS_POINTS = [
         <small>leveä kanava</small>
       </div>
     </div>`;
+  } else if (!hasUnifi) {
+    wifiHtml += `
+    <div class="wifi-band">
+      <div class="left">
+        <div class="band-name">Mac Wi‑Fi</div>
+        <div class="band-meta">ei mitattu tällä checkillä</div>
+      </div>
+      <div class="vals">—
+        <small>kanavat / RSSI</small>
+      </div>
+    </div>`;
+  } else {
+    wifiHtml += `
+    <div class="wifi-band">
+      <div class="left">
+        <div class="band-name">Mac Wi‑Fi</div>
+        <div class="band-meta">homeassistant Ethernet, Wi-Fi pois päältä</div>
+      </div>
+      <div class="vals">—
+        <small>ei Mac-RSSI:tä</small>
+      </div>
+    </div>`;
+  }
+  document.getElementById('wifiCard').innerHTML = wifiHtml;
 
   document.getElementById('securityBadge').innerHTML =
-    wifiRow.security ? `<span class="sec-badge">Turva: ${escapeHtml(wifiRow.security)}</span>` : '';
+    hasMacWifi && wifiRow.security ? `<span class="sec-badge">Turva: ${escapeHtml(wifiRow.security)}</span>` : '';
 
   document.getElementById('lastDetail').innerHTML = `
     <div class="wifi-row">
       <div class="wifi-band">
-        <div class="left"><div class="band-name">RSSI</div><div class="band-meta">signaalitaso</div></div>
+        <div class="left"><div class="band-name">UniFi-clientit</div><div class="band-meta">määrä / mediaani</div></div>
+        <div class="vals">${show(last.wifi_clients, '')}${isNum(last.wifi_clients_median_rssi) ? `<small>${show(last.wifi_clients_median_rssi, ' dBm', 1)}</small>` : ''}</div>
+      </div>
+      <div class="wifi-band">
+        <div class="left"><div class="band-name">Mac-RSSI</div><div class="band-meta">signaalitaso</div></div>
         <div class="vals">${show(last.rssi, ' dBm')}</div>
       </div>
       <div class="wifi-band">
@@ -1131,9 +1300,16 @@ const ACCESS_POINTS = [
     const speedCard = speedEmpty ? '—' : `${down} / ${up} Mbps`;
     const notes = escapeHtml(h.notes || '');
 
+    const rssiCell = isNum(h.rssi)
+      ? show(h.rssi)
+      : (isNum(h.wifi_clients_median_rssi) ? show(h.wifi_clients_median_rssi, '', 1) + ' <span class="nullish">cl</span>' : '<span class="nullish">—</span>');
+    const clientsCell = isNum(h.wifi_clients)
+      ? `${num(h.wifi_clients, 0)}${isNum(h.wifi_clients_median_rssi) ? ` <span class="nullish">${show(h.wifi_clients_median_rssi, ' dBm', 1)}</span>` : ''}`
+      : '<span class="nullish">—</span>';
     tableHtml.push(`<tr>
       <td>${fmtDate(h.date)} <span class="nullish">${periodLabel(h.period)}</span></td>
-      <td>${show(h.rssi)}</td>
+      <td>${rssiCell}</td>
+      <td>${clientsCell}</td>
       <td>${show(h.gw_ms, ' ms')}</td>
       <td>${show(h.move_ms, ' ms')}</td>
       <td>${apTxt ?? '<span class="nullish">—</span>'}</td>
@@ -1153,7 +1329,8 @@ const ACCESS_POINTS = [
         <div class="spark" title="RSSI-trendi">${bars}</div>
       </div>
       <div class="hc-metrics">
-        <div class="hc-metric"><span class="k">RSSI</span><span class="v">${show(h.rssi, ' dBm')}</span></div>
+        <div class="hc-metric"><span class="k">RSSI</span><span class="v">${isNum(h.rssi) ? show(h.rssi, ' dBm') : (isNum(h.wifi_clients_median_rssi) ? show(h.wifi_clients_median_rssi, ' dBm', 1) + ' cl' : '—')}</span></div>
+        <div class="hc-metric"><span class="k">Clientit</span><span class="v">${show(h.wifi_clients, '')}</span></div>
         <div class="hc-metric"><span class="k">Gateway</span><span class="v">${show(h.gw_ms, ' ms')}</span></div>
         <div class="hc-metric"><span class="k">Move</span><span class="v">${show(h.move_ms, ' ms')}</span></div>
         <div class="hc-metric"><span class="k">AP East</span><span class="v">${apTxt ?? '—'}</span></div>
@@ -1197,7 +1374,8 @@ const ACCESS_POINTS = [
       zeroL: false,
       wide: true,
       series: [
-        { key: 'rssi', label: 'RSSI', color: '#5ce1ff', axis: 'l' },
+        { key: 'rssi', label: 'Mac RSSI', color: '#5ce1ff', axis: 'l' },
+        { key: 'wifi_clients_median_rssi', label: 'UniFi client-mediaani', color: '#3dff9a', axis: 'l' },
       ],
     },
   ];
